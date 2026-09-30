@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { ArrowRight, BookOpen, Shield, LogOut } from 'lucide-react';
+import { ArrowRight, BookOpen, Eye, EyeOff, Shield, LogOut } from 'lucide-react';
 import { loginSchema, registerSchema } from '@mythic/shared';
 import {
   Button,
@@ -65,6 +65,7 @@ export default function AccountPage({ register = false }) {
   const [issues, setIssues] = useState({});
   const [error, setError] = useState('');
   const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const change = (event) =>
     setFields((old) => ({ ...old, [event.target.name]: event.target.value }));
   async function submit(event) {
@@ -190,24 +191,46 @@ export default function AccountPage({ register = false }) {
                   {issues.email}
                 </p>
               )}
-              <Field
-                id="password"
-                name="password"
-                label="Password"
-                type="password"
-                value={fields.password}
-                onChange={change}
-                autoComplete={register ? 'new-password' : 'current-password'}
-                disabled={pending}
-                aria-invalid={!!issues.password}
-                aria-describedby={
-                  issues.password
-                    ? 'password-error'
-                    : register
-                      ? 'password-help'
-                      : undefined
-                }
-              />
+              <Field id="password" name="password" label="Password">
+                <div className="password-field-wrapper">
+                  <input
+                    id="password"
+                    name="password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder={
+                      register
+                        ? 'Choose a secure passphrase'
+                        : 'Enter your password'
+                    }
+                    value={fields.password}
+                    onChange={change}
+                    autoComplete={
+                      register ? 'new-password' : 'current-password'
+                    }
+                    disabled={pending}
+                    aria-invalid={!!issues.password}
+                    aria-describedby={
+                      issues.password
+                        ? 'password-error'
+                        : register
+                          ? 'password-help'
+                          : undefined
+                    }
+                  />
+                  <button
+                    type="button"
+                    className="password-toggle"
+                    aria-label={
+                      showPassword ? 'Hide password' : 'Show password'
+                    }
+                    title={showPassword ? 'Hide password' : 'Show password'}
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    disabled={pending}
+                  >
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  </button>
+                </div>
+              </Field>
               {register && (
                 <p id="password-help" className="input-hint">
                   Use 12–128 characters. A memorable passphrase works well.

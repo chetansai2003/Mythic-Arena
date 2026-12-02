@@ -17,7 +17,7 @@ const fingerprint = (actor, command) =>
     .digest('hex');
 
 export function createGameService({
-  dependencies,
+  dependencies, 
   config,
   deckService,
   now = Date.now,

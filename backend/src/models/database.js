@@ -12,7 +12,7 @@ export async function setupDatabase(db) {
       .createIndex({ expiresAt: 1 }, { expireAfterSeconds: 86400 }),
     db.collection('session_families').createIndex({ userId: 1 }),
     db
-      .collection('session_families')
+      .collection('session_families') 
       .createIndex({ expiresAt: 1 }, { expireAfterSeconds: 86400 }),
     db.collection('decks').createIndex({ userId: 1, updatedAt: -1 }),
     db.collection('matches').createIndex({ 'players.id': 1, endedAt: -1 }),

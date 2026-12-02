@@ -19,7 +19,7 @@ export function createDeckService(db, now = Date.now) {
       rulesVersion: deck.rulesVersion,
       catalogVersion: deck.catalogVersion,
       valid: true,
-      playable: ENGINE_READY,
+      playable: ENGINE_READY,  
       createdAt: deck.createdAt.toISOString(),
       updatedAt: deck.updatedAt.toISOString(),
     });
